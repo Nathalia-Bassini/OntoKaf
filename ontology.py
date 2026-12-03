@@ -14,7 +14,7 @@ def load_protege_ontology(filepath: str) -> Graph:
 def slug(value: str) -> str:
     return re.sub(r"[^A-Za-z0-9_-]+", "_", str(value))
 
-"""
+
 #É necessário criar primeiro o modelo de ontologia no Protégé, exportar e depois carregar aqui no formato .owl ou .ttl
 #A partir daí, a função add_event_instantes() pode ser usada para adicionar instâncias RDF/OWL ao grafo carregado
 #Aí com base nos eventos recebidos do Kafka. O grafo resultante será gravado no Neo4j
@@ -57,4 +57,3 @@ def add_event_instances(g: Graph, event: dict) -> Graph:
         g.add((obs_uri, EX.objectClass, Literal(obj_class, datatype=XSD.string)))
 
     return g
-"""
