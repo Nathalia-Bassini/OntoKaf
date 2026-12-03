@@ -1,7 +1,7 @@
 import re
 from rdflib import Graph, Literal, Namespace, RDF, XSD
 
-EX = Namespace("IRI da ontologia que vou criar")
+EX = Namespace("http://www.semanticweb.org/nathalia/ontologies/2026/11/Camera-Ontology")
 
 def load_protege_ontology(filepath: str) -> Graph:
     g = Graph()
@@ -16,9 +16,8 @@ def slug(value: str) -> str:
 
 
 #É necessário criar primeiro o modelo de ontologia no Protégé, exportar e depois carregar aqui no formato .owl ou .ttl
-#A partir daí, a função add_event_instantes() pode ser usada para adicionar instâncias RDF/OWL ao grafo carregado
+#A partir daí, a função add_event_instantes pode ser usada para adicionar instâncias RDF/OWL ao grafo carregado
 #Aí com base nos eventos recebidos do Kafka. O grafo resultante será gravado no Neo4j
-
 def add_event_instances(g: Graph, event: dict) -> Graph:
     cam_id = event.get("camera_id")
     timestamp_in = event.get("timestamp_in")

@@ -2,7 +2,6 @@ from confluent_kafka import Consumer, KafkaError
 from config import Config
 import json
 
-
 def create_consumer() -> Consumer:
     conf = {
         "bootstrap.servers": getattr(Config, "KAFKA_BOOTSTRAP_SERVERS", "10.145.80.61:9092"),
@@ -29,7 +28,6 @@ def parse_message(msg) -> dict | None:
 
 def handle_frame_event(data: dict) -> None:
     cam_id = data.get("camera_id")
-    timestamp_in = data.get("timestamp_in")
     people_count = data.get("people_in_camera")
     global_id = data.get("global_id")
     obj_class = data.get("object_class")
@@ -40,9 +38,8 @@ def handle_frame_event(data: dict) -> None:
     print(
         f"[Cam: {cam_id}] Pessoas: {people_count} | "
         f"ID Global: {global_id} | Classe: {obj_class} | "
-        f"Vel DeepSort: {speed} px/s | Momento: {timestamp_in}"
+        f"Vel DeepSort: {speed} px/s"
     )
-
 
 def run() -> None:
     consumer = create_consumer()
